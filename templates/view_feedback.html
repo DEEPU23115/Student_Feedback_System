@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Feedback - Student Feedback System</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <!-- DataTables CSS -->
+    <link href="https://cdn.datatables.net/1.13.4/css/dataTables.bootstrap5.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet">
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">Student Feedback</a>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/feedback">Give Feedback</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="/view">View Feedback</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        <!-- Dashboard Widgets -->
+        <div class="row mb-4">
+            <div class="col-md-6 mb-3 mb-md-0">
+                <div class="card bg-primary text-white text-center shadow">
+                    <div class="card-body">
+                        <i class="fas fa-clipboard-list fs-1 mb-2 opacity-75"></i>
+                        <h2 class="display-6 fw-bold">{{ total_feedbacks }}</h2>
+                        <p class="mb-0 fs-5">Total Submissions</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card bg-success text-white text-center shadow">
+                    <div class="card-body">
+                        <i class="fas fa-star fs-1 mb-2 opacity-75"></i>
+                        <h2 class="display-6 fw-bold">{{ avg_rating }} / 5.0</h2>
+                        <p class="mb-0 fs-5">Average Rating</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-12">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-dark text-white py-3 d-flex justify-content-between align-items-center">
+                        <h4 class="mb-0"><i class="fas fa-table me-2"></i>All Feedback Submissions</h4>
+                        <a href="/feedback" class="btn btn-outline-light btn-sm">Add New</a>
+                    </div>
+                    <div class="card-body mt-3">
+                        <div class="table-responsive">
+                            <table id="feedbackTable" class="table table-hover table-striped align-middle w-100">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Date</th>
+                                        <th>Name</th>
+                                        <th>Email</th>
+                                        <th>Course</th>
+                                        <th>Rating</th>
+                                        <th>Comments</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for feedback in feedbacks %}
+                                    <tr>
+                                        <td>#{{ feedback[0] }}</td>
+                                        <td>{{ feedback[6][:16] }}</td>
+                                        <td class="fw-bold">{{ feedback[1] }}</td>
+                                        <td>{{ feedback[2] }}</td>
+                                        <td>{{ feedback[3] }}</td>
+                                        <td>
+                                            <span class="badge bg-warning text-dark fs-6">
+                                                <i class="fas fa-star text-dark"></i> {{ feedback[4] }}
+                                            </span>
+                                        </td>
+                                        <td>{{ feedback[5] }}</td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container mt-5">
+            <p>&copy; 2026 Student Feedback System. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- JS Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.4/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.4/js/dataTables.bootstrap5.min.js"></script>
+    <script>
+        $(document).ready(function() {
+            $('#feedbackTable').DataTable({
+                "order": [[ 0, "desc" ]], // Order by ID descending
+                "pageLength": 10,
+                "language": {
+                    "emptyTable": "No feedback entries found."
+                }
+            });
+        });
+    </script>
+</body>
+</html>
