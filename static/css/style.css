@@ -1,0 +1,70 @@
+:root {
+    --primary-color: #007bff;
+    --secondary-color: #6c757d;
+    --success-color: #28a745;
+    --bg-light: #f8f9fa;
+}
+
+body {
+    background-color: var(--bg-light);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.navbar {
+    margin-bottom: 2rem;
+}
+
+header {
+    background: linear-gradient(135deg, var(--primary-color), #0056b3);
+    color: white;
+    padding: 3rem 0;
+    text-align: center;
+    border-radius: 0 0 15px 15px;
+    margin-bottom: 2rem;
+}
+
+footer {
+    padding: 2rem 0;
+    background-color: #343a40;
+    color: white;
+    text-align: center;
+    margin-top: 4rem;
+}
+
+.card {
+    border: none;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.form-group label {
+    font-weight: 600;
+}
+
+.btn-primary {
+    padding: 10px 30px;
+    border-radius: 25px;
+}
+
+.invalid-feedback {
+    display: none;
+    color: #dc3545;
+}
+
+.is-invalid + .invalid-feedback {
+    display: block;
+}
+
+/* Star Rating Styles */
+.star-rating i {
+    cursor: pointer;
+    transition: transform 0.2s, color 0.2s;
+}
+
+.star-rating i:hover {
+    transform: scale(1.2);
+}
